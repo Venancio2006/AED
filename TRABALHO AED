@@ -1,0 +1,160 @@
+#include <stdio.h>
+#include <string.h>
+#define MAX_IDOSOS 100
+#define MAX_REMEDIOS 10
+
+struct Remedio {//estrutura para armazenar remedios
+    char nome[50];
+    char horario[20];
+    char dias[30];
+    char dose[20];
+};
+
+struct Idoso {//estrutura para armazenar dados dos idosos
+    char nome[50];
+    int idade;
+    int qtdRemedios;
+    struct Remedio remedios[MAX_REMEDIOS];
+};
+
+int main() {
+    struct Idoso listaIdosos[MAX_IDOSOS]; //Nossa lista principal
+    int totalIdosos = 0;
+    int opcao = 0;
+
+    while (opcao != 5) {
+        printf("\n=== CONTROLE DE REMEDIOS PARA IDOSOS ===\n");
+        printf("1. Cadastrar novo idoso\n");
+        printf("2. Adicionar remedio para um idoso\n");
+        printf("3. Visualizar todos os idosos e remedios\n");
+        printf("4. Remover idoso\n");
+        printf("5. Sair\n");
+        printf("Escolha uma opcao: ");
+        scanf("%d", &opcao);
+
+        //cadastro dos idosos:
+        if (opcao == 1) {
+            if (totalIdosos >= MAX_IDOSOS) {
+                printf("Limite maximo de idosos atingido!\n");
+            } else {
+                printf("Digite o nome do idoso: ");
+                scanf(" %[^\n]", listaIdosos[totalIdosos].nome);
+                printf("Digite a idade do idoso: ");
+                scanf("%d", &listaIdosos[totalIdosos].idade);
+                listaIdosos[totalIdosos].qtdRemedios = 0;
+                totalIdosos++;
+                printf("Idoso cadastrado com sucesso!\n");
+            }
+        }
+        
+        //cadastro do remedio
+        else if (opcao == 2) {
+            if (totalIdosos == 0) {
+                printf("Nao ha idosos cadastrados!\n");
+            } else {
+                printf("\nIdosos cadastrados:\n");
+                for (int i = 0; i < totalIdosos; i++) {
+                    printf("%d. %s\n", i + 1, listaIdosos[i].nome);
+                }
+                
+                int escolha;
+                printf("Escolha o numero do idoso: ");
+                scanf("%d", &escolha);
+                
+                if (escolha > 0 && escolha <= totalIdosos) {
+                    int idxIdoso = escolha - 1;
+                    int qtdRem = listaIdosos[idxIdoso].qtdRemedios;
+                    
+                    if (qtdRem >= MAX_REMEDIOS) {
+                        printf("Limite de remedios para este idoso atingido!\n");
+                    } else {
+                        printf("Nome do remedio: ");
+                        scanf(" %[^\n]", listaIdosos[idxIdoso].remedios[qtdRem].nome);
+                        
+                        printf("Horario (ex: 08:00): ");
+                        scanf(" %[^\n]", listaIdosos[idxIdoso].remedios[qtdRem].horario);
+                        
+                        printf("Dias da semana: ");
+                        scanf(" %[^\n]", listaIdosos[idxIdoso].remedios[qtdRem].dias);
+                        
+                        printf("Dose: ");
+                        scanf(" %[^\n]", listaIdosos[idxIdoso].remedios[qtdRem].dose);
+                        
+                        listaIdosos[idxIdoso].qtdRemedios++;
+                        printf("Remedio adicionado com sucesso!\n");
+                    }
+                } else {
+                    printf("Escolha invalida!\n");
+                }
+            }
+        }
+        
+        //ver os dados
+        else if (opcao == 3) {
+            printf("\n=== LISTA DE IDOSOS E REMEDIOS ===\n");
+            if (totalIdosos == 0) 
+            {
+                printf("Nenhum idoso cadastrado ainda.\n");
+            }
+            
+            for (int i = 0; i < totalIdosos; i++)
+            {
+                printf("\nIDOSO: %s | IDADE: %d anos\n", listaIdosos[i].nome, listaIdosos[i].idade);
+                
+                if (listaIdosos[i].qtdRemedios == 0)
+                {
+                    printf(" Nenhum remedio cadastrado.\n");
+                } 
+                else 
+                {
+                    for (int j = 0; j < listaIdosos[i].qtdRemedios; j++) 
+                    {
+                        printf(" - %s | Horario: %s | Dias: %s | Dose: %s\n", 
+                            listaIdosos[i].remedios[j].nome,
+                            listaIdosos[i].remedios[j].horario,
+                            listaIdosos[i].remedios[j].dias,
+                            listaIdosos[i].remedios[j].dose);
+                    }
+                }
+            }
+        }
+        
+        //remove o cadastro
+        else if (opcao == 4) 
+        {
+            if (totalIdosos == 0) 
+            {
+                printf("Nao ha idosos cadastrados!\n");
+            }
+                else 
+                {
+                    printf("\nIdosos cadastrados:\n");
+                        for (int i = 0; i < totalIdosos; i++) 
+                        {
+                            printf("%d. %s\n", i+1, listaIdosos[i].nome);
+                        }
+                
+                int escolha;
+                printf("Escolha o numero do idoso para remover: ");
+                scanf("%d", &escolha);
+                
+                if (escolha> 0 && escolha <= totalIdosos) 
+                {
+                    int idxRemover=escolha-1;
+                    for (int i=idxRemover;i< totalIdosos-1; i++) 
+                    {
+                        listaIdosos[i]=listaIdosos[i+1];
+                    }
+                    totalIdosos--; 
+                    printf("Idoso removido com sucesso!\n");
+                }
+                else 
+                {
+                    printf("Escolha invalida!\n");
+                }
+            }
+        }
+    }
+
+    return 0;
+}
